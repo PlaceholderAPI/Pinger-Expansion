@@ -252,8 +252,8 @@ public class PingerExpansion extends PlaceholderExpansion implements Cacheable, 
 
                 // Send server list ping request, in 1.4-1.5 format
                 // See https://wiki.vg/Server_List_Ping#1.4_to_1.5
-                dataOutputStream.write(0xFE);
-                dataOutputStream.write(0x01);
+                // Both bytes go in a single write, since a server that only sees the first may treat it as an older ping
+                dataOutputStream.write(new byte[]{(byte) 0xFE, 0x01});
 
                 // Then, read the ping response (a kick packet)
                 // Beta 1.8 - 1.3 servers should respond with this format: https://wiki.vg/Server_List_Ping#Beta_1.8_to_1.3
